@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhoneStore — Магазин телефонов</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header>
+    <div class="container header">
+      <div class="logo">PhoneStore</div>
+      <nav>
+        <ul>
+          <li><a href="#catalog">Каталог</a></li>
+          <li><input type="text" placeholder="Поиск..." /></li>
+          <li><a href="#">Аккаунт</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="container hero-content">
+      <h2>Добро пожаловать в PhoneStore!</h2>
+      <p>Лучшие телефоны: Samsung, Pixel и iPhone</p>
+      <a href="#catalog" class="btn">Перейти к каталогу</a>
+    </div>
+  </section>
+<section class="catalog" id="catalog">
+  <div class="container">
+    <h2>Каталог телефонов</h2>
+    <section class="category-block">
+      <div class="product-list">
+        <div class="product-card">
+          <img src="samsung1.jpg" alt="Samsung Galaxy S21" />
+          <h4>Galaxy S21</h4>
+          <p>255 000 ₸</p>
+        </div>
+        <div class="product-card">
+          <img src="samsung2.jpg" alt="Samsung Galaxy Z Flip" />
+          <h4>Galaxy Z Flip</h4>
+          <p>459 000 ₸</p>
+        </div>
+      </div>
+      <div class="description">
+        <h3>Samsung</h3>
+        <p>Смартфоны Samsung сочетают в себе производительность и инновации. Идеальный выбор для тех, кто ценит экран, камеру и функциональность.</p>
+      </div>
+    </section>
+    <section class="category-block">
+      <div class="product-list">
+        <div class="product-card">
+          <img src="pixel1.jpeg" alt="Pixel 6" />
+          <h4>Pixel 6</h4>
+          <p>229 500 ₸</p>
+        </div>
+        <div class="product-card">
+          <img src="pixel4.png" alt="Pixel 7 Pro" />
+          <h4>Pixel 7 Pro</h4>
+          <p>357 000 ₸</p>
+        </div>
+      </div>
+      <div class="description">
+        <h3>Pixel</h3>
+        <p>Смартфоны Google Pixel — это чистый Android, регулярные обновления и продвинутая камера с ИИ. Идеально для тех, кто хочет максимум от Google-сервиса.</p>
+      </div>
+    </section>
+    <section class="category-block">
+      <div class="product-list">
+        <div class="product-card">
+          <img src="iphone1.jpg" alt="iPhone 13" />
+          <h4>iPhone 13</h4>
+          <p>408 000 ₸</p>
+        </div>
+        <div class="product-card">
+          <img src="iphone2.jpg" alt="iPhone 14 Pro" />
+          <h4>iPhone 14 Pro</h4>
+          <p>561 000 ₸</p>
+        </div>
+      </div>
+      <div class="description">
+        <h3>iPhone</h3>
+        <p>iPhone — это надёжность, производительность и премиальный дизайн. Лучшее решение для тех, кто хочет стабильность и стиль от Apple.</p>
+      </div>
+    </section>
+  </div>
+</section>
+  <footer>
+    <div class="container footer">
+      <ul>
+        <li><a href="#">Контакты</a></li>
+        <li><a href="#">Доставка</a></li>
+        <li><a href="#">Соглашение</a></li>
+        <li><a href="#">Помощь</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <div id="modal-text"></div>
+  </div>
+</div>
+<script>
+  const modal = document.getElementById("modal");
+  const modalText = document.getElementById("modal-text");
+  const closeBtn = document.querySelector(".close-btn");
+  const modalContent = {
+    "Контакты": "<h3>Контакты</h3><p>Email: info@phonestore.kz<br>Телефон: +7 777 123 45 67</p>",
+    "Доставка": "<h3>Доставка</h3><p>Мы доставляем по всему Казахстану. Срок доставки 2-5 рабочих дней.</p>",
+    "Соглашение": "<h3>Пользовательское соглашение</h3><p>Покупая на нашем сайте, вы соглашаетесь с правилами возврата и обработки данных.</p>",
+    "Помощь": "<h3>Помощь</h3><p>Если у вас возникли вопросы — напишите нам на почту или свяжитесь по телефону.</p>"
+  };
+  document.querySelectorAll(".footer a").forEach(link => {
+    link.addEventListener("click", function(e) {
+      e.preventDefault();
+      const text = modalContent[this.textContent.trim()];
+      if (text) {
+        modalText.innerHTML = text;
+        modal.classList.add("show");
+      }
+    });
+  });
+
+  closeBtn.addEventListener("click", () => {
+    modal.classList.remove("show");
+  });
+
+  window.addEventListener("click", e => {
+    if (e.target === modal) {
+      modal.classList.remove("show");
+    }
+  });
+</script>
+
+</body>
+</html>
